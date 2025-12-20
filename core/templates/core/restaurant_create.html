@@ -1,0 +1,38 @@
+{% extends "core/base.html" %}
+
+{% block title %}Create Restaurant{% endblock %}
+
+{% block content %}
+<h1 class="text-3xl font-bold mb-6">Create Restaurant</h1>
+
+<form method="POST" class="bg-white p-6 rounded shadow max-w-lg">
+  {% csrf_token %}
+
+  {% if errors %}
+  <p class="text-red-600 mb-3">{{ errors }}</p>
+  {% endif %}
+
+  <label class="block mb-2 font-medium">Name:</label>
+  <input name="name" type="text" class="border p-2 mb-4 w-full rounded" required />
+
+  <label class="block mb-2 font-medium">City:</label>
+  <select name="city" class="border p-2 mb-4 w-full rounded" required>
+    {% for value,label in form_city_choices %}
+    <option value="{{ value }}">{{ label }}</option>
+    {% endfor %}
+  </select>
+
+  <label class="block mb-2 font-medium">Rating:</label>
+  <input name="rating" type="number" min="1" max="5" class="border p-2 mb-4 w-full rounded" required />
+
+  <label class="block mb-2 font-medium">Opening Time:</label>
+  <input name="opening_time" type="time" class="border p-2 mb-4 w-full rounded" required />
+
+  <label class="block mb-2 font-medium">Closing Time:</label>
+  <input name="closing_time" type="time" class="border p-2 mb-6 w-full rounded" required />
+
+  <button class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded">
+    Create
+  </button>
+</form>
+{% endblock %}

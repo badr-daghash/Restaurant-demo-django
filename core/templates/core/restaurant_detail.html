@@ -1,0 +1,37 @@
+{% extends 'core/base.html' %}
+
+{% block title %}{{ restaurant.name }}{% endblock %}
+
+{% block content %}
+
+<h1 class="text-4xl font-bold mb-3">{{ restaurant.name }}</h1>
+
+<div class="mb-6 text-lg">
+  <p class="mb-1">
+    <span class="font-medium text-gray-700">City:</span> {{ restaurant.city }}
+  </p>
+  <p class="mb-1">
+    <span class="font-medium text-gray-700">Rating:</span>
+    <span class="text-green-600 font-semibold">{{ restaurant.rating }}</span>
+  </p>
+</div>
+
+<h2 class="text-2xl font-semibold mb-4">Tables</h2>
+
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+  {% for table in restaurant.tables.all %}
+  <div class="bg-white p-5 rounded-lg shadow border border-gray-200">
+    <p class="mb-1"><span class="font-medium">Table Number:</span> {{ table.table_number }}</p>
+    <p class="mb-3"><span class="font-medium">Seats:</span> {{ table.seats }}</p>
+
+    <a
+      href="{% url 'reservation_create' table.id %}"
+      class="inline-block text-blue-600 hover:text-blue-800 font-medium"
+    >
+      Reserve →
+    </a>
+  </div>
+  {% endfor %}
+</div>
+
+{% endblock %}
