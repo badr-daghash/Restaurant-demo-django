@@ -2,16 +2,21 @@ from django.shortcuts import render, get_object_or_404, redirect
 from django.urls import reverse
 from .models import Reservation, Restaurant, Table
 from django.core.exceptions import ValidationError
+from django.contrib.auth.decorators import login_required
 
+
+@login_required
 def restaurant_list(request):
     restaurants = Restaurant.objects.all()
     return render(request, "core/restaurant_list.html", {"restaurants": restaurants})
 
-
-def restaurant_details(request, id):
+@login_required
+def restaurant_details(request, id):  
+     
     restaurant = get_object_or_404(Restaurant.objects.prefetch_related("tables"), id=id)
     return render(request, "core/restaurant_detail.html", {"restaurant": restaurant})
 
+@login_required
 def reservation_create(request, table_id):
     table = get_object_or_404(Table, id=table_id)
     if request.method == "POST":
@@ -25,6 +30,7 @@ def reservation_create(request, table_id):
         return redirect("restaurant_list")
     return render(request, "core/reservation_create.html", {"table": table})
 
+@login_required
 def restaurant_create(request): 
     form_city_choices = Restaurant.CityChoices.choices 
 

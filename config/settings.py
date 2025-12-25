@@ -28,6 +28,8 @@ INSTALLED_APPS = [
     "theme",
     "debug_toolbar",
     "django_browser_reload",
+    "accounts",
+    "django_extensions",
 ]
 
 MIDDLEWARE = [
@@ -117,3 +119,10 @@ INTERNAL_IPS = ["127.0.0.1"]
 
 
 TAILWIND_APP_NAME = "theme"
+
+
+AUTH_USER_MODEL = "accounts.User"  # Use our custom user model
+
+
+LOGIN_URL = '/accounts/login/'
+LOGIN_REDIRECT_URL = '/'  # Redirect after successful login
